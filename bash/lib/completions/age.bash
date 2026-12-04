@@ -31,7 +31,7 @@ _age_completion() {
     mapfile -t COMPREPLY < <(compgen -f -- "${cur}")
     return 0
     ;;
-  -r | --recipient | -j | --plugin)
+  -r | --recipient)
     return 0
     ;;
   esac
