@@ -20,14 +20,8 @@
 #       user's .profile is loaded.
 
 function _bash_completion() {
-  # pip bash completion
-  # NOTE: use the Python version in the home directory to avoid issues with
-  #       a local .python-version where the Python version is not installed.
-  if command -v python3 >/dev/null 2>&1 && (cd "${HOME}" && python3 -m pip >/dev/null 2>&1); then
-    eval "$(cd "${HOME}" && python3 -m pip completion --bash)"
-  elif command -v python >/dev/null 2>&1 && (cd "${HOME}" && python -m pip >/dev/null 2>&1); then
-    eval "$(cd "${HOME}" && python -m pip completion --bash --no-python-version-warning)"
-  fi
+  # age completion
+  source "${XDG_DATA_HOME:-${HOME}/.local/share}/bash/lib/completions/age.bash"
 
   # Aqua completion
   if command -v aqua >/dev/null 2>&1; then
@@ -184,6 +178,15 @@ function _bash_completion() {
     #       a local .node-version where the node version is not installed.
     # shellcheck source=/dev/null
     source <(cd "${HOME}" && npm completion bash)
+  fi
+
+  # pip bash completion
+  # NOTE: use the Python version in the home directory to avoid issues with
+  #       a local .python-version where the Python version is not installed.
+  if command -v python3 >/dev/null 2>&1 && (cd "${HOME}" && python3 -m pip >/dev/null 2>&1); then
+    eval "$(cd "${HOME}" && python3 -m pip completion --bash)"
+  elif command -v python >/dev/null 2>&1 && (cd "${HOME}" && python -m pip >/dev/null 2>&1); then
+    eval "$(cd "${HOME}" && python -m pip completion --bash --no-python-version-warning)"
   fi
 
   # ripgrep completion

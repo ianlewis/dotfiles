@@ -81,3 +81,4 @@ packages:
   - name: kubevirt/kubevirt/virtctl@v1.9.1
   - name: aristocratos/btop@v1.4.8
   - name: smallstep/cli@v0.31.0
+  - name: FiloSottile/age@v1.4.0
