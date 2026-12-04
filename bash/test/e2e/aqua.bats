@@ -66,6 +66,12 @@ setup() {
   assert_dir_exists "${E2E_HOME}/.local/share/aquaproj-aqua/pkgs"
 }
 
+@test "age installed correctly" {
+  assert_symlink_to \
+    "${E2E_HOME}/.local/share/aquaproj-aqua/bin/age" \
+    "${E2E_HOME}/.local/share/aquaproj-aqua/aqua-proxy"
+}
+
 @test "bazel installed correctly" {
   assert_symlink_to \
     "${E2E_HOME}/.local/share/aquaproj-aqua/bin/bazel" \

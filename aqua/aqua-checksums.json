@@ -56,6 +56,31 @@
       "algorithm": "sha256"
     },
     {
+      "id": "github_release/github.com/FiloSottile/age/v1.4.0/age-v1.4.0-darwin-amd64.tar.gz",
+      "checksum": "1E85787809B37CD1917F67029F47F47EE9C9940545BEB1F60E08EE5FEAC3FADE",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/FiloSottile/age/v1.4.0/age-v1.4.0-darwin-arm64.tar.gz",
+      "checksum": "4DF1E454AC5385DA12332DF159E74C1C834CD59AAC80DC084D0DCAC3A9CE4876",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/FiloSottile/age/v1.4.0/age-v1.4.0-linux-amd64.tar.gz",
+      "checksum": "63D2F666EFD5456EFF86C956449ECB322F2B6EB6C5A5AF4714EBB318650867CD",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/FiloSottile/age/v1.4.0/age-v1.4.0-linux-arm64.tar.gz",
+      "checksum": "2D6F8A8C3EB30F365103993601A71FCE71E57EECCF6A4C43C42192F899EAB436",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/FiloSottile/age/v1.4.0/age-v1.4.0-windows-amd64.zip",
+      "checksum": "127128B0B996B289F83515CF623665C720260CBFBB3546FBF5954E5F50B7B45F",
+      "algorithm": "sha256"
+    },
+    {
       "id": "github_release/github.com/JohnnyMorganz/StyLua/v2.6.0/stylua-linux-aarch64.zip",
       "checksum": "8E67539E5FDF7A81CD03CF592B0DF18D3BB96EE17A5EA5D9BF67B86387B903B0",
       "algorithm": "sha256"
