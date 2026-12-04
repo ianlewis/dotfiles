@@ -870,7 +870,6 @@ install-node: $(XDG_DATA_HOME)/node_modules/.installed ## Install the Node.js en
 # Installs nodenv
 $(NODENV_ROOT)/.installed: versions.mk $(XDG_DATA_HOME)/.created
 	@echo "Installing nodenv..."
-	# TODO(#609): Update dependency on configure-node.
 	# Run this here rather than as a dependency to avoid unnecessary rebuilds.
 	$(MAKE) configure-node
 	# Install nodenv.
@@ -976,7 +975,6 @@ install-python: $(PYENV_ROOT)/versions/$(PYTHON_VERSION)/.installed ## Install t
 # Installs pyenv
 $(PYENV_ROOT)/.installed: versions.mk $(XDG_DATA_HOME)/.created
 	@echo "Installing pyenv..."
-	# TODO(#609): Update dependency on configure-python.
 	# Run this here rather than as a dependency to avoid unnecessary rebuilds.
 	$(MAKE) configure-python
 	# Install pyenv.
@@ -1063,7 +1061,6 @@ install-ruby: $(RBENV_ROOT)/versions/$(RUBY_VERSION)/.installed ## Install the R
 # Installs rbenv
 $(RBENV_ROOT)/.installed: versions.mk $(XDG_DATA_HOME)/.created
 	@echo "Installing rbenv..."
-	# TODO(#609): Update dependency on configure-ruby.
 	# Run this here rather than as a dependency to avoid unnecessary rebuilds.
 	$(MAKE) configure-ruby
 	# Install rbenv.
