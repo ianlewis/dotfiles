@@ -79,7 +79,7 @@ function _main() {
   # bash that will run the full bash environment (e.g. .bashrc etc.).
   local pwd_escaped
   printf -v pwd_escaped "%q" "${PWD}"
-  local sub_cmd="bash -i -c '${pw_cmd[*]}'"
+  local sub_cmd="bash -i -c 'tmux set-option -p @tmux_cwd ${pwd_escaped} && exec ${pw_cmd[*]}'"
   # If the user explicitly passed "bash" as the first argument, run bash with
   # their chosen arguments directly instead of wrapping it in another bash
   # shell.
