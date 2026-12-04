@@ -23,9 +23,9 @@ function _bash_completion() {
   # pip bash completion
   # NOTE: use the Python version in the home directory to avoid issues with
   #       a local .python-version where the Python version is not installed.
-  if command -v python3 >/dev/null 2>&1 && python3 -m pip >/dev/null 2>&1; then
+  if command -v python3 >/dev/null 2>&1 && (cd "${HOME}" && python3 -m pip >/dev/null 2>&1); then
     eval "$(cd "${HOME}" && python3 -m pip completion --bash)"
-  elif command -v python >/dev/null 2>&1 && python -m pip >/dev/null 2>&1; then
+  elif command -v python >/dev/null 2>&1 && (cd "${HOME}" && python -m pip >/dev/null 2>&1); then
     eval "$(cd "${HOME}" && python -m pip completion --bash --no-python-version-warning)"
   fi
 
