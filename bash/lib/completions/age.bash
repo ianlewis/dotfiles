@@ -66,5 +66,5 @@ _age_keygen_completion() {
   mapfile -t COMPREPLY < <(compgen -f -- "${cur}")
 }
 
-complete -F _age_completion age
-complete -F _age_keygen_completion age-keygen
+complete -o filenames -F _age_completion age
+complete -o filenames -F _age_keygen_completion age-keygen
