@@ -82,3 +82,4 @@ packages:
   - name: aristocratos/btop@v1.4.8
   - name: smallstep/cli@v0.31.0
   - name: FiloSottile/age@v1.4.0
+  - name: umlx5h/gtrash@v0.0.6

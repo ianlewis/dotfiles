@@ -1256,6 +1256,26 @@
       "algorithm": "sha256"
     },
     {
+      "id": "github_release/github.com/umlx5h/gtrash/v0.0.6/gtrash_Darwin_arm64.tar.gz",
+      "checksum": "449D6D77550C28C966FB758C2D3070C9FC5ED7CA5BC4921CBAA770FB3B709B47",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/umlx5h/gtrash/v0.0.6/gtrash_Darwin_x86_64.tar.gz",
+      "checksum": "3A3343C35F39407908AA9B5CD0A9445C07B3301A4F5B0813B694AE78D5A1C2D0",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/umlx5h/gtrash/v0.0.6/gtrash_Linux_arm64.tar.gz",
+      "checksum": "6C0C761691227FEB2ACA7231C92641D7FD9CD93FDD39600BE6B446B80B39FC7D",
+      "algorithm": "sha256"
+    },
+    {
+      "id": "github_release/github.com/umlx5h/gtrash/v0.0.6/gtrash_Linux_x86_64.tar.gz",
+      "checksum": "40D5560DC3ED34629F198203A6CCE39529E413DBCBC48D8EBE1A3B716891D965",
+      "algorithm": "sha256"
+    },
+    {
       "id": "github_release/github.com/yannh/kubeconform/v0.8.0/kubeconform-darwin-amd64.tar.gz",
       "checksum": "71DBC87AC9F24099A62B93570E65AA06312BA6AC8AEA63B7F86E9D999EDF5A92",
       "algorithm": "sha256"
