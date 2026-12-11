@@ -91,7 +91,7 @@ function _main() {
 
       # Delete empty directories but do not delete the top level
       # directory.
-      find "${d}" -mindepth 1 -type d -empty -exec "${trash_cmd[@]}" {} \;
+      find "${d}" -mindepth 1 -type d -empty -delete
     fi
   done
 }
