@@ -39,7 +39,6 @@ packages:
   - name: go-acme/lego@v5.5.2
   - name: astral-sh/ruff@0.17.1
   - name: mattn/efm-langserver@v0.0.57
-  - name: rust-lang/rust-analyzer@2025-06-16
   - name: LuaLS/lua-language-server@3.19.2
   - name: golang.org/x/tools/gopls@v0.24.0
   - name: mvdan/gofumpt@v0.12.0
@@ -83,3 +82,4 @@ packages:
   - name: smallstep/cli@v0.31.0
   - name: FiloSottile/age@v1.4.0
   - name: umlx5h/gtrash@v0.0.6
+  - name: rust-lang/rust-analyzer@2026-12-07
