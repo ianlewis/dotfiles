@@ -54,23 +54,20 @@ function _main() {
   local verbose="${program_options['verbose']:-}"
 
   # Determine the trash command to use based on the operating system.
-  local trash_cli_path
+  local -a trash_cmd
   if [ "$(uname -s)" == "Darwin" ]; then
     # On macOS, use the built-in trash command to integrate with the system
     # trash.
-    trash_cli_path="/usr/bin/trash"
-    if [ ! -x "${trash_cli_path}" ]; then
-      echo "ERROR: trash command not found." >&2
-      exit 1
-    fi
+    trash_cmd=("/usr/bin/trash")
   else
     # On Linux, use the gtrash command to use the FreeDesktop.org trash
     # specification.
-    trash_cli_path="${HOME}/.local/share/aquaproj-aqua/bin/gtrash"
-    if [ ! -x "${trash_cli_path}" ]; then
-      echo "ERROR: gtrash command not found. Please install gtrash." >&2
-      exit 1
-    fi
+    trash_cmd=("${HOME}/.local/share/aquaproj-aqua/bin/gtrash" "put")
+  fi
+
+  if [ ! -x "${trash_cmd[0]}" ]; then
+    echo "ERROR: ${trash_cmd[0]} command not found." >&2
+    exit 1
   fi
 
   if [ -n "${verbose}" ]; then
@@ -87,14 +84,14 @@ function _main() {
       # automatically deleted from the Trash.
 
       # Delete old files
-      find "${d}" -type f -mtime +"${days}" -exec "${trash_cli_path}" {} \;
+      find "${d}" -type f -mtime +"${days}" -exec "${trash_cmd[@]}" {} \;
 
       # Delete old symbolic links
-      find "${d}" -type l -mtime +"${days}" -exec "${trash_cli_path}" {} \;
+      find "${d}" -type l -mtime +"${days}" -exec "${trash_cmd[@]}" {} \;
 
       # Delete empty directories but do not delete the top level
       # directory.
-      find "${d}" -mindepth 1 -type d -empty -exec "${trash_cli_path}" {} \;
+      find "${d}" -mindepth 1 -type d -empty -exec "${trash_cmd[@]}" {} \;
     fi
   done
 }
