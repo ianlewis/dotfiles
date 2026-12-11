@@ -122,6 +122,12 @@ function _bash_completion() {
     source <(gh completion --shell bash)
   fi
 
+  # gtrash completion
+  if command -v gtrash >/dev/null 2>&1; then
+    # shellcheck source=/dev/null
+    source <(gtrash completion bash)
+  fi
+
   # helm bash completion
   if command -v helm >/dev/null 2>&1; then
     # shellcheck source=/dev/null
