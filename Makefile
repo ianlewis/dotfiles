@@ -563,15 +563,20 @@ zizmor: $(REPO_ROOT)/.venv/.installed ## Runs the zizmor linter.
 
 .PHONY: install-bin
 install-bin: $(XDG_BIN_HOME)/.created $(XDG_CONFIG_HOME)/.created ## Install binary scripts.
+	@echo "Deleting old binary scripts..."
+	$(RM) -f $(XDG_BIN_HOME)/delete_old_downloads.sh
+	$(RM) -f $(XDG_BIN_HOME)/docker_prune.sh
+	$(RM) -f $(XDG_BIN_HOME)/update_authorized_keys.sh
+
 	@echo "Installing binary scripts..."
 	ln -sf $(REPO_ROOT)/bin/all/clone.bash $(XDG_BIN_HOME)/clone
-	ln -sf $(REPO_ROOT)/bin/all/delete_old_downloads.sh $(XDG_BIN_HOME)/delete_old_downloads.sh
-	ln -sf $(REPO_ROOT)/bin/all/docker_prune.sh $(XDG_BIN_HOME)/docker_prune.sh
+	ln -sf $(REPO_ROOT)/bin/all/delete_old_files.cron.bash $(XDG_BIN_HOME)/delete_old_files.cron.bash
+	ln -sf $(REPO_ROOT)/bin/all/docker_prune.cron.bash $(XDG_BIN_HOME)/docker_prune.cron.bash
 	ln -sf $(REPO_ROOT)/bin/all/project-windowizer.bash $(XDG_BIN_HOME)/project-windowizer
 	ln -sf $(REPO_ROOT)/bin/all/tmux-sessionizer.bash $(XDG_BIN_HOME)/tmux-sessionizer
 	ln -sf $(REPO_ROOT)/bin/all/ts.bash $(XDG_BIN_HOME)/ts
 	ln -sf $(REPO_ROOT)/bin/all/randstr.bash $(XDG_BIN_HOME)/randstr
-	ln -sf $(REPO_ROOT)/bin/all/update_authorized_keys.sh $(XDG_BIN_HOME)/update_authorized_keys.sh
+	ln -sf $(REPO_ROOT)/bin/all/update_authorized_keys.cron.bash $(XDG_BIN_HOME)/update_authorized_keys.cron.bash
 	ln -sf $(REPO_ROOT)/bin/all/withpass.bash $(XDG_BIN_HOME)/withpass
 	ln -sf $(REPO_ROOT)/bin/all/logrotate.cron.bash $(XDG_BIN_HOME)/logrotate.cron.bash
 	mkdir -p $(XDG_CONFIG_HOME)/coding-assistant-docker-images

@@ -20,7 +20,7 @@
 # For more information see the manual pages of crontab(5) and cron(8)
 #
 # m h  dom mon dow   command
-*/10 * * * * ${XDG_BIN_HOME}/update_authorized_keys.sh
-35   1,7,13,19 * * * ${XDG_BIN_HOME}/delete_old_downloads.sh
-25   1,7,13,19 * * * ${XDG_BIN_HOME}/docker_prune.sh
+*/10 * * * * ${XDG_BIN_HOME}/update_authorized_keys.cron.bash
+35   1,7,13,19 * * * ${XDG_BIN_HOME}/delete_old_files.cron.bash --path "${HOME}/Downloads"
+25   1,7,13,19 * * * ${XDG_BIN_HOME}/docker_prune.cron.bash
 15   1,7,13,19 * * * ${XDG_BIN_HOME}/logrotate.cron.bash

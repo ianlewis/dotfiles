@@ -46,13 +46,18 @@ setup() {
 }
 
 @test "scripts are installed correctly" {
+  # Old files deleted
+  assert_file_not_exist "${E2E_HOME}/.local/bin/delete_old_downloads.sh"
+  assert_file_not_exist "${E2E_HOME}/.local/bin/docker_prune.sh"
+  assert_file_not_exist "${E2E_HOME}/.local/bin/update_authorized_keys.sh"
+
   assert_symlink_to "${BASE_PATH}/bin/all/clone.bash" "${E2E_HOME}/.local/bin/clone"
-  assert_symlink_to "${BASE_PATH}/bin/all/delete_old_downloads.sh" "${E2E_HOME}/.local/bin/delete_old_downloads.sh"
-  assert_symlink_to "${BASE_PATH}/bin/all/docker_prune.sh" "${E2E_HOME}/.local/bin/docker_prune.sh"
+  assert_symlink_to "${BASE_PATH}/bin/all/delete_old_files.cron.bash" "${E2E_HOME}/.local/bin/delete_old_files.cron.bash"
+  assert_symlink_to "${BASE_PATH}/bin/all/docker_prune.cron.bash" "${E2E_HOME}/.local/bin/docker_prune.cron.bash"
   assert_symlink_to "${BASE_PATH}/bin/all/project-windowizer.bash" "${E2E_HOME}/.local/bin/project-windowizer"
   assert_symlink_to "${BASE_PATH}/bin/all/tmux-sessionizer.bash" "${E2E_HOME}/.local/bin/tmux-sessionizer"
   assert_symlink_to "${BASE_PATH}/bin/all/ts.bash" "${E2E_HOME}/.local/bin/ts"
   assert_symlink_to "${BASE_PATH}/bin/all/randstr.bash" "${E2E_HOME}/.local/bin/randstr"
-  assert_symlink_to "${BASE_PATH}/bin/all/update_authorized_keys.sh" "${E2E_HOME}/.local/bin/update_authorized_keys.sh"
+  assert_symlink_to "${BASE_PATH}/bin/all/update_authorized_keys.cron.bash" "${E2E_HOME}/.local/bin/update_authorized_keys.cron.bash"
   assert_symlink_to "${BASE_PATH}/bin/all/withpass.bash" "${E2E_HOME}/.local/bin/withpass"
 }
