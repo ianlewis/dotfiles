@@ -68,6 +68,13 @@ function _main() {
     --force \
     --filter "until=${image_duration}"
 
+  # Prune the Docker build cache.
+  echo "Pruning Docker build cache older than 160h..."
+  docker builder prune \
+    --all \
+    --force \
+    --filter "until=160h"
+
   # Delete all unused Docker volumes (not just anonymous volumes).
   echo "Pruning all unused Docker volumes..."
   docker volume prune \
