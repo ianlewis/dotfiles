@@ -36,3 +36,9 @@ EOF
   assert_success
   assert_output --partial "docker builder prune --all --force --filter until=160h"
 }
+
+@test "docker prune accepts a custom build-cache duration" {
+  HOME="${TEST_HOME}" PATH="${MOCK_BIN}:${PATH}" run "${BASE_PATH}/bin/all/docker_prune.cron.bash" --builder-until 48h
+  assert_success
+  assert_output --partial "docker builder prune --all --force --filter until=48h"
+}
