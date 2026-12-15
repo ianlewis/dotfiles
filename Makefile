@@ -572,6 +572,7 @@ install-bin: $(XDG_BIN_HOME)/.created $(XDG_CONFIG_HOME)/.created ## Install bin
 	ln -sf $(REPO_ROOT)/bin/all/clone.bash $(XDG_BIN_HOME)/clone
 	ln -sf $(REPO_ROOT)/bin/all/delete_old_files.cron.bash $(XDG_BIN_HOME)/delete_old_files.cron.bash
 	ln -sf $(REPO_ROOT)/bin/all/docker_prune.cron.bash $(XDG_BIN_HOME)/docker_prune.cron.bash
+	ln -sf $(REPO_ROOT)/bin/all/npm_cache_verify.cron.bash $(XDG_BIN_HOME)/npm_cache_verify.cron.bash
 	ln -sf $(REPO_ROOT)/bin/all/project-windowizer.bash $(XDG_BIN_HOME)/project-windowizer
 	ln -sf $(REPO_ROOT)/bin/all/tmux-sessionizer.bash $(XDG_BIN_HOME)/tmux-sessionizer
 	ln -sf $(REPO_ROOT)/bin/all/ts.bash $(XDG_BIN_HOME)/ts
