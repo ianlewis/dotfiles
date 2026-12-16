@@ -24,7 +24,7 @@ setup() {
   ln -s "${BASE_PATH}/bash/lib/gnu-getopt" "${TEST_HOME}/.local/share/bash/lib/gnu-getopt"
   ln -s "${BASE_PATH}/bash/lib/bash-argsparse" "${TEST_HOME}/.local/share/bash/lib/bash-argsparse"
 
-  cat > "${MOCK_BIN}/docker" <<'EOF'
+  cat >"${MOCK_BIN}/docker" <<'EOF'
 #!/usr/bin/env bash
 printf 'docker %s\n' "$*"
 EOF
