@@ -17,7 +17,7 @@
 
 set -euo pipefail
 
-export NODENV_ROOT="${XDG_DATA_HOME:-${HOME}/.local/share}/nodenv"
+export NODENV_ROOT="${NODENV_ROOT:-${XDG_DATA_HOME:-${HOME}/.local/share}/nodenv}"
 export PATH="${NODENV_ROOT}/bin:${PATH}"
 
 if [[ ! -x "${NODENV_ROOT}/shims/npm" ]]; then
