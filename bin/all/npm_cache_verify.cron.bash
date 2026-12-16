@@ -18,11 +18,16 @@
 set -euo pipefail
 
 export NODENV_ROOT="${NODENV_ROOT:-${XDG_DATA_HOME:-${HOME}/.local/share}/nodenv}"
-export PATH="${NODENV_ROOT}/bin:${PATH}"
 
 if [[ ! -x "${NODENV_ROOT}/shims/npm" ]]; then
   exit 0
 fi
+
+if [[ ":${PATH}:" != *":${NODENV_ROOT}/bin:"* ]]; then
+  export PATH="${NODENV_ROOT}/bin:${PATH}"
+fi
+init_output=$(nodenv init - bash)
+eval "${init_output}"
 
 if output=$("${NODENV_ROOT}/shims/npm" cache verify 2>&1); then
   exit 0
