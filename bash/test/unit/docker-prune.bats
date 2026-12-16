@@ -34,11 +34,25 @@ EOF
 @test "docker prune removes build cache older than 160 hours" {
   HOME="${TEST_HOME}" PATH="${MOCK_BIN}:${PATH}" run "${BASE_PATH}/bin/all/docker_prune.cron.bash"
   assert_success
+  assert_output --partial "docker container prune --force --filter until=160h"
+  assert_output --partial "docker image prune --all --force --filter until=720h"
   assert_output --partial "docker builder prune --all --force --filter until=160h"
 }
 
-@test "docker prune accepts a custom build-cache duration" {
-  HOME="${TEST_HOME}" PATH="${MOCK_BIN}:${PATH}" run "${BASE_PATH}/bin/all/docker_prune.cron.bash" --builder-until 48h
+@test "docker prune accepts custom durations" {
+  HOME="${TEST_HOME}" PATH="${MOCK_BIN}:${PATH}" run "${BASE_PATH}/bin/all/docker_prune.cron.bash" \
+    --container-until 24h --image-until 72h --builder-until 48h
   assert_success
+  assert_output --partial "docker container prune --force --filter until=24h"
+  assert_output --partial "docker image prune --all --force --filter until=72h"
+  assert_output --partial "docker builder prune --all --force --filter until=48h"
+}
+
+@test "docker prune preserves positional durations with options" {
+  HOME="${TEST_HOME}" PATH="${MOCK_BIN}:${PATH}" run "${BASE_PATH}/bin/all/docker_prune.cron.bash" \
+    --builder-until 48h 24h 72h
+  assert_success
+  assert_output --partial "docker container prune --force --filter until=24h"
+  assert_output --partial "docker image prune --all --force --filter until=72h"
   assert_output --partial "docker builder prune --all --force --filter until=48h"
 }
