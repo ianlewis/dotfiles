@@ -17,19 +17,17 @@
 
 set -euo pipefail
 
-export NODENV_ROOT="${NODENV_ROOT:-${XDG_DATA_HOME:-${HOME}/.local/share}/nodenv}"
-
-if [[ ! -x "${NODENV_ROOT}/shims/npm" ]]; then
-  exit 0
+export XDG_DATA_HOME="${XDG_DATA_HOME:-${HOME}/.local/share}"
+export NODENV_ROOT="${NODENV_ROOT:-${XDG_DATA_HOME}/nodenv}"
+if [[ -d "${NODENV_ROOT}/bin" ]]; then
+  if [[ ":${PATH}:" != *":${NODENV_ROOT}/bin:"* ]]; then
+    export PATH="${NODENV_ROOT}/bin:${PATH}"
+  fi
+  init_output=$(nodenv init - bash)
+  eval "${init_output}"
 fi
 
-if [[ ":${PATH}:" != *":${NODENV_ROOT}/bin:"* ]]; then
-  export PATH="${NODENV_ROOT}/bin:${PATH}"
-fi
-init_output=$(nodenv init - bash)
-eval "${init_output}"
-
-if output=$("${NODENV_ROOT}/shims/npm" cache verify 2>&1); then
+if output=$(npm cache verify 2>&1); then
   exit 0
 else
   status=$?
