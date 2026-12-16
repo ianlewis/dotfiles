@@ -31,7 +31,7 @@ if output=$(npm cache verify 2>&1); then
   exit 0
 else
   status=$?
-  if [[ -n "${output}" ]]; then
+  if [[ -n ${output} ]]; then
     printf '%s\n' "${output}" >&2
   fi
   exit "${status}"
