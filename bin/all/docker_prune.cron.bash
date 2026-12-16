@@ -20,6 +20,7 @@ set -euo pipefail
 function _main() {
   # These variables are used by the argsparse library.
   local program_options
+  local program_params
   local argsparse_usage_description
 
   # shellcheck source=/dev/null
@@ -30,8 +31,9 @@ function _main() {
   # shellcheck source=/dev/null
   . "${HOME}/.local/share/bash/lib/bash-argsparse/argsparse.sh"
 
-  argsparse_use_option "container-until" "Remove containers older than duration" "value" "default:160h" "type:string"
-  argsparse_use_option "image-until" "Remove images older than duration" "value" "default:720h" "type:string"
+  argsparse_use_option "container-until" "Remove containers older than duration" "value" "default:160h"
+  argsparse_use_option "image-until" "Remove images older than duration" "value" "default:720h"
+  argsparse_use_option "builder-until" "Remove build cache older than duration" "value" "default:160h"
 
   # shellcheck disable=SC2034 # Used by argsparse.
   argsparse_usage_description="Remove unused Docker data."
@@ -51,9 +53,11 @@ function _main() {
 
   local container_duration
   local image_duration
+  local builder_duration
 
-  container_duration=${1:-${program_options['container-until']}}
-  image_duration=${2:-${program_options['image-until']}}
+  container_duration=${program_params[0]:-${program_options['container-until']}}
+  image_duration=${program_params[1]:-${program_options['image-until']}}
+  builder_duration=${program_options['builder-until']}
 
   # Prune unused Docker containers
   echo "Pruning Docker containers older than ${container_duration}..."
@@ -67,6 +71,13 @@ function _main() {
     --all \
     --force \
     --filter "until=${image_duration}"
+
+  # Prune the Docker build cache.
+  echo "Pruning Docker build cache older than ${builder_duration}..."
+  docker builder prune \
+    --all \
+    --force \
+    --filter "until=${builder_duration}"
 
   # Delete all unused Docker volumes (not just anonymous volumes).
   echo "Pruning all unused Docker volumes..."
