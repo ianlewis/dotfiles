@@ -153,6 +153,9 @@ structs:
       any: true
 
     # Vim lsp client.
+    lsp.buf.code_action:
+      args: []
+
     lsp.buf.declaration:
       args: []
 
