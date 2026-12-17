@@ -711,7 +711,7 @@ configure-git: ## Configure git.
 
 .PHONY: configure-ghostty
 configure-ghostty: $(XDG_CONFIG_HOME)/.created ## Configure Ghostty.
-	echo "Configuring Ghostty..."
+	@echo "Configuring Ghostty..."
 	config_dir="$(XDG_CONFIG_HOME)/ghostty"
 	if [ "$(kernel)" == "darwin" ]; then
 		config_dir="$(HOME)/Library/Application Support/com.mitchellh.ghostty"
