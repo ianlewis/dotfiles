@@ -1,0 +1,9 @@
+---
+# Do not allow the installation of gems that are not explicitly listed in the
+# Gemfile.lock.
+BUNDLE_DEPLOYMENT: "true"
+# Explicitly enable checksum validation for gems.
+BUNDLE_DISABLE_CHECKSUM_VALIDATION: "false"
+# Do not allow updates to the lockfile when runnig `bundle install`.
+# The `bundle lock` command must be used.
+BUNDLE_FROZEN: "true"

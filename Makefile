@@ -275,7 +275,7 @@ yaml-format: $(REPO_ROOT)/node_modules/.installed ## Format YAML files.
 #####################################################################
 
 .PHONY: lint
-lint: actionlint checkmake commitlint fixme format-check markdownlint renovate-config-validator selene shellcheck textlint yamllint zizmor ## Run all linters.
+lint: actionlint check-gemfile-lock checkmake commitlint fixme format-check markdownlint renovate-config-validator selene shellcheck textlint yamllint zizmor ## Run all linters.
 
 .PHONY: actionlint
 actionlint: $(AQUA_ROOT_DIR)/.installed ## Runs the actionlint linter.
@@ -292,6 +292,11 @@ actionlint: $(AQUA_ROOT_DIR)/.installed ## Runs the actionlint linter.
 	actionlint \
 		-ignore 'SC2016:' \
 		$${files}
+
+.PHONY: check-gemfile-lock
+check-gemfile-lock: $(RBENV_ROOT)/versions/$(RUBY_VERSION)/.ruby-installed ## Runs Gemfile.lock checker
+	@echo "Running Gemfile.lock checker..."
+	$(RBENV_ROOT)/shims/ruby "$(REPO_ROOT)/scripts/check_gemfile_lock.rb"
 
 .PHONY: checkmake
 checkmake: $(AQUA_ROOT_DIR)/.installed ## Runs the checkmake linter.
@@ -964,7 +969,7 @@ nodenv/package-lock.json: nodenv/package.json $(AQUA_ROOT_DIR)/.installed $(NODE
 # Installs tools in the user node_modules.
 $(XDG_DATA_HOME)/node_modules/.installed: $(NODENV_ROOT)/versions/$(NODE_VERSION)/.installed $(XDG_DATA_HOME)/.created | nodenv/package-lock.json
 	@echo "Installing tools in the user node_modules..."
-	loglevel="silent"
+	loglevel="notice"
 	if [ -n "$(DEBUG_LOGGING)" ]; then
 		loglevel="verbose"
 	fi
@@ -1060,6 +1065,9 @@ $(PYENV_ROOT)/versions/$(PYTHON_VERSION)/.installed: requirements-dev.txt pyproj
 	$(PYENV_ROOT)/bin/pyenv rehash
 	touch $@
 
+# Ruby setup
+#####################################################################
+
 # Installs Ruby
 .PHONY: install-ruby
 install-ruby: $(RBENV_ROOT)/versions/$(RUBY_VERSION)/.installed ## Install the Ruby environment.
@@ -1103,7 +1111,7 @@ $(RBENV_ROOT)/plugins/ruby-build/.installed: $(RBENV_ROOT)/.installed versions.m
 	touch $@
 
 # Installs Ruby
-$(RBENV_ROOT)/versions/$(RUBY_VERSION)/.installed: .ruby-version $(RBENV_ROOT)/plugins/ruby-build/.installed
+$(RBENV_ROOT)/versions/$(RUBY_VERSION)/.ruby-installed: .ruby-version $(RBENV_ROOT)/plugins/ruby-build/.installed
 	@echo "Installing Ruby $(RUBY_VERSION) via rbenv..."
 	rbenv_options=(
 		# Avoid re-installing Ruby if it is already installed.
@@ -1115,6 +1123,27 @@ $(RBENV_ROOT)/versions/$(RUBY_VERSION)/.installed: .ruby-version $(RBENV_ROOT)/p
 	env -u MAKEFLAGS $(RBENV_ROOT)/bin/rbenv install $${rbenv_options[@]}
 	touch $@
 
+# Ruby tools setup
+#####################################################################
+
+export BUNDLE_GEMFILE := $(REPO_ROOT)/rbenv/Gemfile
+
+$(XDG_DATA_HOME)/dotfiles/rbenv/.installed: rbenv/Gemfile $(XDG_DATA_HOME)/.created
+	@echo "Installing Gemfile for Ruby tools..."
+	mkdir -p $(XDG_DATA_HOME)/dotfiles/rbenv
+	ln -sf $(REPO_ROOT)/rbenv/Gemfile $(XDG_DATA_HOME)/dotfiles/rbenv/Gemfile
+	ln -sf $(REPO_ROOT)/rbenv/Gemfile.lock $(XDG_DATA_HOME)/dotfiles/rbenv/Gemfile.lock
+	touch $@
+
+rbenv/Gemfile.lock: $(BUNDLE_GEMFILE) $(RBENV_ROOT)/versions/$(RUBY_VERSION)/.installed
+	@echo "Updating Ruby dependencies..."
+	$(RBENV_ROOT)/shims/bundle lock --update --add-checksums
+
+$(RBENV_ROOT)/versions/$(RUBY_VERSION)/.installed: $(BUNDLE_GEMFILE) $(RBENV_ROOT)/versions/$(RUBY_VERSION)/.ruby-installed $(XDG_DATA_HOME)/dotfiles/rbenv/.installed
+	@echo "Installing Ruby tools..."
+	$(RBENV_ROOT)/shims/bundle check || $(RBENV_ROOT)/shims/bundle install
+	touch $@
+
 ## Maintenance
 #####################################################################
 
@@ -1124,7 +1153,7 @@ update-versions-mk: ## Update checksums in versions.mk.
 	bash scripts/update-versions-mk.sh
 
 .PHONY: update-lockfiles
-update-lockfiles: $(REPO_ROOT)/.aqua-checksums.json $(REPO_ROOT)/package-lock.json $(REPO_ROOT)/uv.lock aqua/aqua-checksums.json nodenv/package-lock.json update-versions-mk ## Update lockfiles.
+update-lockfiles: $(REPO_ROOT)/.aqua-checksums.json $(REPO_ROOT)/package-lock.json $(REPO_ROOT)/uv.lock aqua/aqua-checksums.json nodenv/package-lock.json rbenv/Gemfile.lock update-versions-mk ## Update lockfiles.
 
 .PHONY: license-headers
 license-headers: ## Update license headers.

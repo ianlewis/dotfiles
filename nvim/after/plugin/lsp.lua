@@ -349,6 +349,34 @@ vim.lsp.config("pylsp", {
 vim.lsp.enable("pylsp")
 --}}}
 
+-- ruby-lsp {{{
+vim.lsp.config("ruby_lsp", {
+	capabilities = cmp_capabilities,
+	-- Adapted from nvim-lspconfig. Runs ruby-lsp in current project directory
+	-- rather than PWD.
+	cmd = function(dispatchers, config)
+		local spawn_params = {
+			cwd = config and (config.cmd_cwd or config.root_dir) or nil,
+			env = {
+				BUNDLE_GEMFILE = xdg.data_home() .. "/dotfiles/rbenv/Gemfile",
+			},
+		}
+
+		return vim.lsp.rpc.start(
+			{ xdg.data_home() .. "/rbenv/shims/bundle", "exec", "ruby-lsp" },
+			dispatchers,
+			spawn_params
+		)
+	end,
+	init_options = {
+		formatter = "standard",
+		linters = { "standard" },
+	},
+})
+
+vim.lsp.enable("ruby_lsp")
+-- }}}
+
 -- rust-analyzer {{{
 vim.lsp.config("rust_analyzer", {
 	capabilities = cmp_capabilities,
