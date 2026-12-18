@@ -275,7 +275,7 @@ yaml-format: $(REPO_ROOT)/node_modules/.installed ## Format YAML files.
 #####################################################################
 
 .PHONY: lint
-lint: actionlint checkmake commitlint fixme format-check markdownlint renovate-config-validator selene shellcheck textlint yamllint zizmor ## Run all linters.
+lint: actionlint check-gemfile-lock checkmake commitlint fixme format-check markdownlint renovate-config-validator selene shellcheck textlint yamllint zizmor ## Run all linters.
 
 .PHONY: actionlint
 actionlint: $(AQUA_ROOT_DIR)/.installed ## Runs the actionlint linter.
@@ -292,6 +292,11 @@ actionlint: $(AQUA_ROOT_DIR)/.installed ## Runs the actionlint linter.
 	actionlint \
 		-ignore 'SC2016:' \
 		$${files}
+
+.PHONY: check-gemfile-lock
+check-gemfile-lock: $(RBENV_ROOT)/versions/$(RUBY_VERSION)/.ruby-installed ## Runs Gemfile.lock checker
+	@echo "Running Gemfile.lock checker..."
+	$(RBENV_ROOT)/shims/ruby "$(REPO_ROOT)/scripts/check_gemfile_lock.rb"
 
 .PHONY: checkmake
 checkmake: $(AQUA_ROOT_DIR)/.installed ## Runs the checkmake linter.
