@@ -50,6 +50,9 @@ jobs:
   actionlint:
     uses: $/.github/workflows/workflow_call.actionlint.yml
 
+  check-gemfile-lock:
+    uses: $/.github/workflows/workflow_call.check-gemfile-lock.yml
+
   checkmake:
     uses: $/.github/workflows/workflow_call.checkmake.yml
 
