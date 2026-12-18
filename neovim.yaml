@@ -186,6 +186,17 @@ structs:
         - type: table
           required: false
 
+    lsp.rpc.start:
+      args:
+        # cmd (string[] or function)
+        - type: any
+        # dispatchers
+        - type: table
+          required: false
+        # extra_spawn_params
+        - type: table
+          required: false
+
     # Vim notifications.
     notify:
       args:
