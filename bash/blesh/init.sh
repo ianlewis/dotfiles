@@ -88,12 +88,21 @@ function blerc/vim-load-hook {
   # shellcheck disable=SC2154
   ((_ble_bash >= 40300)) && builtin bind 'set keyseq-timeout 1'
 
-  #{{{ Dvorak keybindings for Normal and Operator-Pending Modes
+  #{{{ Dvorak keybindings for Normal Mode
   ble-bind -m vi_nmap -f h vi-command/backward-char
   ble-bind -m vi_nmap -f t vi-command/backward-line
   ble-bind -m vi_nmap -f n vi-command/forward-line
   ble-bind -m vi_nmap -f s vi-command/forward-char
+  #}}}
 
+  #{{{ Dvorak keybindings for Visual Mode
+  ble-bind -m vi_xmap -f h vi-command/backward-char
+  ble-bind -m vi_xmap -f t vi-command/backward-line
+  ble-bind -m vi_xmap -f n vi-command/forward-line
+  ble-bind -m vi_xmap -f s vi-command/forward-char
+  #}}}
+
+  #{{{ Dvorak keybindings for Operator-Pending Mode
   ble-bind -m vi_omap -f h vi-command/backward-char
   ble-bind -m vi_omap -f t vi-command/forward-line
   ble-bind -m vi_omap -f n vi-command/backward-line
