@@ -14,11 +14,11 @@
 
 local M = {}
 
-function xdg_dir(name, def)
+local function xdg_dir(name, def)
 	return os.getenv(name) or def
 end
 
-function xdg_home_dir(name)
+local function xdg_home_dir(name)
 	local xdg_map = {
 		XDG_CONFIG_HOME = "/.config",
 		XDG_DATA_HOME = "/.local/share",
@@ -28,8 +28,16 @@ function xdg_home_dir(name)
 	return xdg_dir(name, os.getenv("HOME") .. xdg_map[name])
 end
 
+M.cache_home = function()
+	return xdg_home_dir("XDG_CACHE_HOME")
+end
+
 M.config_home = function()
 	return xdg_home_dir("XDG_CONFIG_HOME")
+end
+
+M.data_home = function()
+	return xdg_home_dir("XDG_DATA_HOME")
 end
 
 return M
