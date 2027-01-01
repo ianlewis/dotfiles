@@ -20,9 +20,9 @@ COSIGN_CHECKSUM.darwin.arm64 := 5cf948c2f4dfe59687bdd0b8523709067383e03982cc5434
 
 # renovate: datasource=golang-version depName=golang versioning=loose
 GO_VERSION ?= 1.27.5
-GO_CHECKSUM.linux.amd64 := 65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40
-GO_CHECKSUM.linux.arm64 := a06e99309dbcbdca1a8ccd2282c3ee146e55930886e26b4f1193269587165f49
-GO_CHECKSUM.darwin.arm64 := dd3908cf20959d798c1e06ebe5b72213f0505ce01373b40ce3110975a6cd99c2
+GO_CHECKSUM.linux.amd64 := 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
+GO_CHECKSUM.linux.arm64 := 6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb
+GO_CHECKSUM.darwin.arm64 := fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0
 
 # renovate: depName=nodenv/nodenv
 NODENV_INSTALL_VERSION ?= v1.6.2
