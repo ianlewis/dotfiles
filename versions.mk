@@ -13,10 +13,10 @@
 # limitations under the License.
 
 # renovate: datasource=github-releases depName=sigstore/cosign versioning=loose
-COSIGN_VERSION ?= v3.1.3
-COSIGN_CHECKSUM.linux.amd64 := 4629c757b7618056f8ddd7e2625ae9fdd94c0372a65049520bc7d9df9efc7f71
-COSIGN_CHECKSUM.linux.arm64 := c5d324e091826b0d7a78eb16fef316450b4eb9aaec045611c08ba06f5e73220a
-COSIGN_CHECKSUM.darwin.arm64 := 5cf948c2f4dfe59687bdd0b8523709067383e03982cc543475c8a7dc70e92a76
+COSIGN_VERSION ?= v3.1.7
+COSIGN_CHECKSUM.linux.amd64 := 51c91de4d1a42872db0067b48518175e8cb08f6c1d53c21bdc8cb1c552f53afe
+COSIGN_CHECKSUM.linux.arm64 := c84ae4e7cf6e53144927a255cc74f160d737d916332d2e78eec681ec33b90977
+COSIGN_CHECKSUM.darwin.arm64 := b631fe3891235e5359c0564b789b958862b36cb16ef476954caac7e57c150522
 
 # renovate: datasource=golang-version depName=golang versioning=loose
 GO_VERSION ?= 1.27.3
