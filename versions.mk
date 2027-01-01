@@ -13,7 +13,7 @@
 # limitations under the License.
 
 # renovate: datasource=github-releases depName=sigstore/cosign versioning=loose
-COSIGN_VERSION ?= v3.1.3
+COSIGN_VERSION ?= v3.1.7
 COSIGN_CHECKSUM.linux.amd64 := 4629c757b7618056f8ddd7e2625ae9fdd94c0372a65049520bc7d9df9efc7f71
 COSIGN_CHECKSUM.linux.arm64 := c5d324e091826b0d7a78eb16fef316450b4eb9aaec045611c08ba06f5e73220a
 COSIGN_CHECKSUM.darwin.arm64 := 5cf948c2f4dfe59687bdd0b8523709067383e03982cc543475c8a7dc70e92a76
