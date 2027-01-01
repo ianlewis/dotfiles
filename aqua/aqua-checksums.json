@@ -1,28 +1,28 @@
 {
   "checksums": [
     {
-      "id": "github_release/github.com/Automattic/harper/v2.13.0/harper-ls-aarch64-apple-darwin.tar.gz",
-      "checksum": "A6CA491DB1C929426C5C0BBBF132F8D2F1F253B98680FE103E48BDE408676CC3",
+      "id": "github_release/github.com/Automattic/harper/v3.4.0/harper-ls-aarch64-apple-darwin.tar.gz",
+      "checksum": "6EA895B1841801EF93A6FA9BEF29C91C287DECDD1D5C6B3A073698B2D8D255C1",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/Automattic/harper/v2.13.0/harper-ls-aarch64-unknown-linux-gnu.tar.gz",
-      "checksum": "05FF6766D52FD161CF8634808D9AF51D7F0864D12A3423B12DC9EBD199B469DB",
+      "id": "github_release/github.com/Automattic/harper/v3.4.0/harper-ls-aarch64-unknown-linux-gnu.tar.gz",
+      "checksum": "35EA7D28A9EB0959C804278275C6D87B4E1C4726A8255A50CFB8A88D5F1E3ED2",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/Automattic/harper/v2.13.0/harper-ls-x86_64-apple-darwin.tar.gz",
-      "checksum": "5E403A05FA785A44DA652013CB859B8AEFD3809521E37621FB94320503F1E0C5",
+      "id": "github_release/github.com/Automattic/harper/v3.4.0/harper-ls-x86_64-apple-darwin.tar.gz",
+      "checksum": "68096A477C85AB4E9CE25B00FCC9B52ED4209D81CA1687E631742E4739421DBC",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/Automattic/harper/v2.13.0/harper-ls-x86_64-pc-windows-msvc.zip",
-      "checksum": "96449886EBCE74973CBFEB06B9C466AEF29094E89DD3D5676745F38A53951E1D",
+      "id": "github_release/github.com/Automattic/harper/v3.4.0/harper-ls-x86_64-pc-windows-msvc.zip",
+      "checksum": "07B1EED553827CC98483B7FC15DA018EE76BD357B977AB04F3C07D9DE820EDE9",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/Automattic/harper/v2.13.0/harper-ls-x86_64-unknown-linux-gnu.tar.gz",
-      "checksum": "44EE0396E5D4A99A0DFA9756CA3AF827F9F8B34BCB5F6AD0E8CCA535B2F89021",
+      "id": "github_release/github.com/Automattic/harper/v3.4.0/harper-ls-x86_64-unknown-linux-gnu.tar.gz",
+      "checksum": "D80CA6F932EE04E9BEBF41B9089CAD472A64978ED45D7E01283D872346E6ED70",
       "algorithm": "sha256"
     },
     {
