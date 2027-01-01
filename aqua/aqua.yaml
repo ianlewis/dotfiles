@@ -31,7 +31,7 @@ packages:
   - name: mvdan/sh@v3.15.0
   - name: Kampfkarren/selene@0.33.0
   - name: JohnnyMorganz/StyLua@v2.7.0
-  - name: BurntSushi/ripgrep@15.2.0
+  - name: BurntSushi/ripgrep@16.0.0
   - name: opentofu/opentofu@v1.13.12
   - name: junegunn/fzf@v0.76.0
   - name: cli/cli@v2.108.0
