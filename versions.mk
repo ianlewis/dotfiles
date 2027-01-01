@@ -49,8 +49,8 @@ RBENV_INSTALL_VERSION ?= v1.3.2
 RBENV_INSTALL_SHA ?= 10e96bfc473c7459a447fbbda12164745a72fd37
 
 # renovate: depName=rbenv/ruby-build
-RBENV_BUILD_VERSION ?= v20261119
-RBENV_BUILD_SHA ?= b91ffe95bf6350b8fce3170585c442f20b62619f
+RBENV_BUILD_VERSION ?= v20261209
+RBENV_BUILD_SHA ?= e60a7cdf7c2294ea7328413baca7c40b35fa0830
 
 # renovate: datasource=github-releases depName=slsa-framework/slsa-verifier versioning=loose
 SLSA_VERIFIER_VERSION ?= v2.7.1
