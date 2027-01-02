@@ -36,12 +36,12 @@ function _validate_authorized_keys_file() {
 
   awk '{print NR": "$0}' "${public_key_file}" | while IFS= read -r line; do
     # Skip empty lines and comments
-    if ! (echo "${line#*: }" | grep -qE '^[[:space:]]*[^#[:space:]]'); then
+    if ! (grep -qE '^[[:space:]]*[^#[:space:]]' <(echo "${line#*: }")); then
       continue
     fi
 
     if parsed_key=$(ssh-keygen -lf <(echo "${line#*: }") 2>/dev/null); then
-      if echo "${parsed_authorized_keys}" | grep -qF "${parsed_key}"; then
+      if grep -qF "${parsed_key}" <(echo "${parsed_authorized_keys}"); then
         echo "# DUPLICATE: ${line#*: }"
       else
         echo "${line#*: }"

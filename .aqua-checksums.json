@@ -1,43 +1,43 @@
 {
   "checksums": [
     {
-      "id": "github_release/github.com/JohnnyMorganz/StyLua/v2.6.0/stylua-linux-aarch64.zip",
-      "checksum": "8E67539E5FDF7A81CD03CF592B0DF18D3BB96EE17A5EA5D9BF67B86387B903B0",
+      "id": "github_release/github.com/JohnnyMorganz/StyLua/v2.7.0/stylua-linux-aarch64.zip",
+      "checksum": "C5E4B625C4B2C64BA12B43E3AD762C379C8D61610E144500C29A35547EB83C32",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/JohnnyMorganz/StyLua/v2.6.0/stylua-linux-x86_64-musl.zip",
-      "checksum": "48EE7DB28346F96F4BD545E190AB080A88A7B5A664E97649CF5D5C60426F402D",
+      "id": "github_release/github.com/JohnnyMorganz/StyLua/v2.7.0/stylua-linux-x86_64-musl.zip",
+      "checksum": "AABE53D02E8F13A8A105A4D440F0352CB6EB4F22989F337C79BC5EF659277856",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/JohnnyMorganz/StyLua/v2.6.0/stylua-macos-aarch64.zip",
-      "checksum": "DAB9B66D340CA5FFC8225211F1DCF89B84783E09B8CBEC8C518497EBA81F3C42",
+      "id": "github_release/github.com/JohnnyMorganz/StyLua/v2.7.0/stylua-macos-aarch64.zip",
+      "checksum": "34490CC709EECB943296CD4604580A723D875D456A61CF7403875BFD49E486DC",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/JohnnyMorganz/StyLua/v2.6.0/stylua-macos-x86_64.zip",
-      "checksum": "90779AA873837B2DFF8EB3361BD27950303914C24265A59CAE0A0D0629D71585",
+      "id": "github_release/github.com/JohnnyMorganz/StyLua/v2.7.0/stylua-macos-x86_64.zip",
+      "checksum": "C09647CF6C73B12F943B9423503663E5DC993BA9962FB844E515616AAA595E6D",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/JohnnyMorganz/StyLua/v2.6.0/stylua-windows-x86_64.zip",
-      "checksum": "FD13B4014E3B779C244BBC03F2C282E357F15BC526DE6A6FA5ECBC447538313C",
+      "id": "github_release/github.com/JohnnyMorganz/StyLua/v2.7.0/stylua-windows-x86_64.zip",
+      "checksum": "137708771AFFEB81CAFAE6F16FDC34C8C180A9948F7FB1782379BC46EDC43C50",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/Kampfkarren/selene/0.32.0/selene-0.32.0-linux.zip",
-      "checksum": "D3773393578580074386E69337D35B7ACDDFBAA9FC38964C07FA3E28436ADE9B",
+      "id": "github_release/github.com/Kampfkarren/selene/0.33.0/selene-0.33.0-linux.zip",
+      "checksum": "713A9C35758E51CA008A00F6FDC2BDFE36504A04212F06E63013FA5A6FE41168",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/Kampfkarren/selene/0.32.0/selene-0.32.0-macos.zip",
-      "checksum": "D8AA4701530A81334836F9C5E3BF38B91F633D9AD88F4D15CF29F63FE8589DC0",
+      "id": "github_release/github.com/Kampfkarren/selene/0.33.0/selene-0.33.0-macos.zip",
+      "checksum": "F320EEDE54718C3C64239C435AEDBECF26BD76FC9841CD5FD5B77622057AC37D",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/Kampfkarren/selene/0.32.0/selene-0.32.0-windows.zip",
-      "checksum": "C8B693DE81D0DDC11490D8E1170DD98D775C2B21431144BD8286F738EF416109",
+      "id": "github_release/github.com/Kampfkarren/selene/0.33.0/selene-0.33.0-windows.zip",
+      "checksum": "6F8F04A0958BC2A68BA7C2498DB38395F31621C871D9A39A34D3D864E6B12795",
       "algorithm": "sha256"
     },
     {
@@ -126,53 +126,53 @@
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/koalaman/shellcheck/v0.11.0/shellcheck-v0.11.0.darwin.aarch64.tar.xz",
-      "checksum": "56AFFDD8DE5527894DCA6DC3D7E0A99A873B0F004D7AABC30AE407D3F48B0A79",
+      "id": "github_release/github.com/koalaman/shellcheck/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz",
+      "checksum": "4EA9CE683EB2A3350FB87940161B0C2C15E5D98DFF3F410860401C9C9664C11A",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/koalaman/shellcheck/v0.11.0/shellcheck-v0.11.0.darwin.x86_64.tar.xz",
-      "checksum": "3C89DB4EDCAB7CF1C27BFF178882E0F6F27F7AFDF54E859FA041FCA10FEBE4C6",
+      "id": "github_release/github.com/koalaman/shellcheck/v0.12.0/shellcheck-v0.12.0.darwin.x86_64.tar.xz",
+      "checksum": "31B90F7479FF233E612E5A30B8120BD16194BC7453E9DFDBEC40328AD791850A",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/koalaman/shellcheck/v0.11.0/shellcheck-v0.11.0.linux.aarch64.tar.xz",
-      "checksum": "12B331C1D2DB6B9EB13CFCA64306B1B157A86EB69DB83023E261EAA7E7C14588",
+      "id": "github_release/github.com/koalaman/shellcheck/v0.12.0/shellcheck-v0.12.0.linux.aarch64.tar.xz",
+      "checksum": "CE1D8583A588C1065AFC6808EE2D80746D463228323281E625300B3C5DF35491",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/koalaman/shellcheck/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz",
-      "checksum": "8C3BE12B05D5C177A04C29E3C78CE89AC86F1595681CAB149B65B97C4E227198",
+      "id": "github_release/github.com/koalaman/shellcheck/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz",
+      "checksum": "28827970D4166F58329182A0593F506EA54B40E34F18414FF43392BAFF9DC754",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/koalaman/shellcheck/v0.11.0/shellcheck-v0.11.0.zip",
-      "checksum": "8A4E35AB0B331C85D73567B12F2A444DF187F483E5079CEFFA6BDA1FAA2E740E",
+      "id": "github_release/github.com/koalaman/shellcheck/v0.12.0/shellcheck-v0.12.0.zip",
+      "checksum": "42C9B96F4FE8A066C2895AF28EB6DDFC95CC90EC17D0B7DDB8CED40237418507",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mvdan/sh/v3.14.1/shfmt_v3.14.1_darwin_amd64",
-      "checksum": "D33EEE0DA0F92835B3562E9767A05CEE7E4EAEEF47DAA03BFD09DA17B4B590A6",
+      "id": "github_release/github.com/mvdan/sh/v3.15.0/shfmt_v3.15.0_darwin_amd64",
+      "checksum": "443074CBEDA9421D3733E33F2600F918F92A0E3386DFD012379A7C933F06E89D",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mvdan/sh/v3.14.1/shfmt_v3.14.1_darwin_arm64",
-      "checksum": "B7C872DB63553CCFFC7253ABA3ED7D4885A27D83F1BA567B1138C6315A5847E5",
+      "id": "github_release/github.com/mvdan/sh/v3.15.0/shfmt_v3.15.0_darwin_arm64",
+      "checksum": "F47C095E05B61181986AE2043FF5025B6B7232AC194A75F519AB3F8E364653A9",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mvdan/sh/v3.14.1/shfmt_v3.14.1_linux_amd64",
-      "checksum": "76E77641FAA025814B77F153B29796B8E6FA2FCA03E0C76A691608B86C7EA7BF",
+      "id": "github_release/github.com/mvdan/sh/v3.15.0/shfmt_v3.15.0_linux_amd64",
+      "checksum": "F2492D84C0608CCCADABF7B1F94F0B669352F17C5D19ECAC5F1418B6835F5E41",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mvdan/sh/v3.14.1/shfmt_v3.14.1_linux_arm64",
-      "checksum": "5F2DB09DAE91FCA848F7ADBDD014632E921A383863A2AD7E0450AD3ABA0C6489",
+      "id": "github_release/github.com/mvdan/sh/v3.15.0/shfmt_v3.15.0_linux_arm64",
+      "checksum": "80D76B688845A088C186A33842AB92678DE473535E8C4A52A8777D0C69BD435A",
       "algorithm": "sha256"
     },
     {
-      "id": "github_release/github.com/mvdan/sh/v3.14.1/shfmt_v3.14.1_windows_amd64.exe",
-      "checksum": "13629CE28442CA80B6B5A819F7574AB39E1C28C6E26734CA816C9714E04851DF",
+      "id": "github_release/github.com/mvdan/sh/v3.15.0/shfmt_v3.15.0_windows_amd64.exe",
+      "checksum": "78A8D36B2E43FB791F47E34A8185F0252DA0111DBA89F86BC66482D0815859A5",
       "algorithm": "sha256"
     },
     {
@@ -206,8 +206,8 @@
       "algorithm": "sha256"
     },
     {
-      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.575.0/registry.yaml",
-      "checksum": "340BC6F1FA7124077830D090576F9DC538212FDD7869F8DE973E81B0124EFFA1",
+      "id": "registries/github_content/github.com/aquaproj/aqua-registry/v4.607.0/registry.yaml",
+      "checksum": "B8F6F4C568DFA650AC85E0CB543E8428280FAB6373E724784A8DD181A907DF82",
       "algorithm": "sha256"
     }
   ]
