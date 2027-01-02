@@ -8,13 +8,13 @@ dependencies = [
     "hashin==1.0.5",
     "python-lsp-server==1.15.0",
     "python-lsp-ruff==2.3.4",
-    "ruff==0.17.1",
+    "ruff==0.17.8",
     "yamllint==1.38.0",
-    "zizmor==1.31.1",
+    "zizmor==1.33.1",
 ]
 
 [build-system]
-requires = ["setuptools==84.1.0"]
+requires = ["setuptools==84.2.1"]
 build-backend = "setuptools.build_meta"
 
 # This is required to prevent setuptools from trying to find packages in the
